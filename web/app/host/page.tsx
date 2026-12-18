@@ -162,7 +162,7 @@ export default function HostPage() {
   return (
     <main className="min-h-screen bg-[#0b1d3a] p-8 text-white">
       <header className="mb-8 flex items-center justify-between">
-        <h1 className="text-4xl font-bold">🎅 Santa Race</h1>
+        <h1 className="text-4xl font-bold">🎅 UA - Santa Race</h1>
         <span className="rounded-full bg-white/10 px-4 py-2 text-lg">
           Race #{lobby.raceNumber}
         </span>
