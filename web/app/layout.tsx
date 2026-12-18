@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "United Airline 2026 Christmas Party",
+  title: "UA 2026 Christmas Party",
   description: "United Airline 2026 Christmas Party",
 };
 

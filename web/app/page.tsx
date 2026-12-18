@@ -46,7 +46,7 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center gap-8 bg-[#0b1d3a] p-8 text-white">
-      <h1 className="text-5xl font-bold">🎅 UN - Santa Race</h1>
+      <h1 className="text-3xl font-bold">🎅 UA - Santa Race</h1>
       <Link
         href="/host"
         className="rounded-xl bg-red-600 px-8 py-4 text-xl font-semibold hover:bg-red-500"
