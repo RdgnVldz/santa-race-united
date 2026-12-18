@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useParams } from 'next/navigation'
 import { getSocket } from '@/lib/socket'
@@ -10,7 +10,7 @@ import Winners from '@/components/Winners'
 type Phase = 'loading' | 'form' | 'joined' | 'removed'
 type JoinAck = Ack<{ participantId: string; token: string; name: string; state: LobbyState }>
 
-export default function JoinPage() {
+function JoinContent() {
   const { code: rawCode } = useParams<{ code: string }>()
   const code = String(rawCode).toUpperCase()
   const storageKey = `santa-player-${code}`
@@ -147,5 +147,19 @@ export default function JoinPage() {
       </form>
       {error && <p className="text-red-300">{error}</p>}
     </main>
+  )
+}
+
+export default function JoinPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#0b1d3a] p-6 text-center text-white">
+          Connecting…
+        </main>
+      }
+    >
+      <JoinContent />
+    </Suspense>
   )
 }
